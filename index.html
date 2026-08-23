@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>김하경 · Developer</title>
-<meta name="description" content="제조 현장을 아는 개발자, 김하경의 포트폴리오">
+<meta name="description" content="제조 현장에서 데이터 플랫폼까지 — 김하경의 기록">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
@@ -22,7 +22,9 @@
   body{font-family:"Pretendard","Apple SD Gothic Neo",-apple-system,sans-serif;background:var(--cream);color:var(--forest);line-height:1.6;-webkit-font-smoothing:antialiased;letter-spacing:-0.01em;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
   .serif{font-family:"Gowun Batang",serif}
+  img{max-width:100%;display:block}
 
+  /* ===== 배경 ===== */
   .field{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
   .blob{position:absolute;border-radius:48% 52% 56% 44%/52% 48% 52% 48%;filter:blur(46px);opacity:.55;mix-blend-mode:multiply}
   .b1{width:48vw;height:48vw;background:radial-gradient(circle,#bcd49a,#9cb584);top:-12%;left:-8%;animation:drift1 22s ease-in-out infinite}
@@ -31,26 +33,35 @@
   @keyframes drift1{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(6vw,5vh) rotate(40deg)}}
   @keyframes drift2{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(-5vw,7vh) rotate(-30deg)}}
   @keyframes drift3{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(4vw,-6vh) rotate(25deg)}}
-
   .glow{position:fixed;width:420px;height:420px;border-radius:50%;z-index:-1;pointer-events:none;background:radial-gradient(circle,rgba(211,221,93,.30),transparent 65%);transform:translate(-50%,-50%);transition:opacity .4s;opacity:0}
   .leaf{position:fixed;z-index:-1;pointer-events:none;opacity:.5;will-change:transform}
 
+  /* ===== 상단 진행바 ===== */
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--yellow),var(--moss),var(--accent-deep));transition:width .1s linear}
+
+  /* ===== 내비 ===== */
   .nav{position:fixed;top:0;left:0;right:0;z-index:50;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,4vw);background:rgba(244,243,231,.72);backdrop-filter:saturate(160%) blur(16px);-webkit-backdrop-filter:saturate(160%) blur(16px);border-bottom:1px solid rgba(40,54,33,.07)}
   .nav .brand{font-weight:700;font-size:17px;letter-spacing:.02em}
   .nav .brand .mbti{font-size:11px;color:var(--accent-deep);background:rgba(95,143,68,.12);padding:2px 8px;border-radius:980px;margin-left:8px;font-weight:600;vertical-align:middle}
-  .nav-links{display:flex;align-items:center;gap:26px;font-size:14.5px}
+  .nav-links{display:flex;align-items:center;gap:22px;font-size:14.5px}
   .nav-links a{color:var(--forest-soft);transition:color .25s}
   .nav-links a:hover{color:var(--forest)}
-  .quote-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:980px;font-size:14px;font-weight:600;color:#fff;background:linear-gradient(120deg,var(--moss),var(--accent-deep));border:none;cursor:pointer;transition:transform .25s,box-shadow .25s;box-shadow:0 4px 14px rgba(74,119,51,.28)}
+  .quote-btn,.game-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:980px;font-size:13.5px;font-weight:600;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s,color .25s;border:none}
+  .quote-btn{color:#fff;background:linear-gradient(120deg,var(--moss),var(--accent-deep));box-shadow:0 4px 14px rgba(74,119,51,.28)}
   .quote-btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(74,119,51,.38)}
-  .quote-btn:active{transform:translateY(0) scale(.97)}
+  .game-btn{color:var(--accent-deep);background:#fff;border:1px solid var(--moss)}
+  .game-btn:hover{transform:translateY(-2px);background:var(--moss);color:#fff;box-shadow:0 8px 22px rgba(74,119,51,.3)}
+  .quote-btn:active,.game-btn:active{transform:translateY(0) scale(.97)}
   .quote-btn .spark{animation:spin 6s linear infinite;display:inline-block}
+  .game-btn .leaf-ic{display:inline-block;animation:swing 3s ease-in-out infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes swing{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
 
+  /* ===== 히어로 ===== */
   .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 22px 90px;position:relative}
-  .hero .eyebrow{font-size:18px;font-weight:600;color:var(--accent-deep);margin-bottom:18px;opacity:0;transform:translateY(16px);animation:rise .9s .1s forwards cubic-bezier(.16,1,.3,1)}
+  .hero .eyebrow{font-size:17px;font-weight:600;color:var(--accent-deep);margin-bottom:18px;opacity:0;transform:translateY(16px);animation:rise .9s .1s forwards cubic-bezier(.16,1,.3,1)}
   .hero h1{font-size:clamp(60px,13vw,128px);font-weight:700;line-height:.98;letter-spacing:-0.03em;color:var(--forest);margin-bottom:24px;opacity:0;transform:translateY(22px);animation:rise 1s .22s forwards cubic-bezier(.16,1,.3,1)}
-  .hero .tagline{font-size:clamp(19px,3vw,26px);font-weight:500;color:var(--forest-soft);max-width:640px;line-height:1.55;opacity:0;transform:translateY(20px);animation:rise 1s .36s forwards cubic-bezier(.16,1,.3,1)}
+  .hero .tagline{font-size:clamp(19px,3vw,26px);font-weight:500;color:var(--forest-soft);max-width:660px;line-height:1.55;opacity:0;transform:translateY(20px);animation:rise 1s .36s forwards cubic-bezier(.16,1,.3,1)}
   .hero .cta{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;opacity:0;transform:translateY(20px);animation:rise 1s .5s forwards cubic-bezier(.16,1,.3,1)}
   .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:980px;font-size:16px;font-weight:600;cursor:pointer;transition:transform .2s,background .2s,box-shadow .25s,opacity .2s;border:none}
   .btn-primary{background:linear-gradient(120deg,var(--moss),var(--accent-deep));color:#fff;box-shadow:0 6px 18px rgba(74,119,51,.28)}
@@ -69,18 +80,90 @@
   .sec-head{text-align:center;margin-bottom:62px}
   .sec-head .kicker{font-size:13.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:14px}
   .sec-head h2{font-size:clamp(34px,6vw,54px);font-weight:700;letter-spacing:-0.02em;line-height:1.08;color:var(--forest)}
-  .sec-head p{margin:18px auto 0;max-width:600px;color:var(--forest-soft);font-size:clamp(17px,2.3vw,19px)}
+  .sec-head p{margin:18px auto 0;max-width:620px;color:var(--forest-soft);font-size:clamp(17px,2.3vw,19px)}
   .alt{background:linear-gradient(180deg,rgba(255,253,246,.5),rgba(250,249,239,.7))}
   .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
   .reveal.in{opacity:1;transform:translateY(0)}
 
-  .about-lede{font-size:clamp(25px,4.4vw,42px);font-weight:700;line-height:1.32;letter-spacing:-0.02em;text-align:center;max-width:840px;margin:0 auto;color:var(--forest)}
+  /* ===== 소개 ===== */
+  .about-lede{font-size:clamp(25px,4.4vw,42px);font-weight:700;line-height:1.32;letter-spacing:-0.02em;text-align:center;max-width:860px;margin:0 auto;color:var(--forest)}
   .about-lede em{font-style:normal;color:var(--accent-deep)}
-  .about-sub{text-align:center;color:var(--forest-soft);font-size:18px;line-height:1.8;max-width:700px;margin:40px auto 0}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:700px;margin:60px auto 0}
-  .stat{background:var(--card);border-radius:var(--radius);padding:32px 20px;text-align:center;border:1px solid var(--line)}
-  .stat .num{font-size:clamp(36px,6vw,48px);font-weight:700;letter-spacing:-0.02em;line-height:1;color:var(--moss)}
-  .stat .lab{margin-top:9px;font-size:14.5px;color:var(--forest-soft)}
+  .about-sub{text-align:center;color:var(--forest-soft);font-size:18px;line-height:1.8;max-width:720px;margin:40px auto 0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:840px;margin:60px auto 0}
+  .stat{background:var(--card);border-radius:var(--radius);padding:30px 16px;text-align:center;border:1px solid var(--line)}
+  .stat .num{font-size:clamp(28px,4.4vw,38px);font-weight:700;letter-spacing:-0.03em;line-height:1;color:var(--moss)}
+  .stat .lab{margin-top:9px;font-size:13.5px;color:var(--forest-soft)}
+
+  /* ===== 여정 (JOURNEY) ===== */
+  #journey{padding-top:96px}
+  .ticket{max-width:560px;margin:0 auto 70px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 24px;display:flex;align-items:center;gap:18px;position:relative;overflow:hidden}
+  .ticket::before,.ticket::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:var(--cream);top:50%;transform:translateY(-50%)}
+  .ticket::before{left:-11px}.ticket::after{right:-11px}
+  .ticket .from,.ticket .to{flex:1;text-align:center}
+  .ticket .yr{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--accent-deep)}
+  .ticket .pl{font-size:19px;font-weight:700;letter-spacing:-0.02em;margin-top:3px}
+  .ticket .plane{font-size:22px;color:var(--moss);animation:fly 3.4s ease-in-out infinite}
+  @keyframes fly{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+
+  .route{position:relative;max-width:940px;margin:0 auto;padding:10px 0 20px}
+
+  .stop{position:relative;z-index:1;display:grid;grid-template-columns:1fr 78px 1fr;align-items:start;margin-bottom:96px}
+  .stop:last-child{margin-bottom:20px}
+  .stop .pin{grid-column:2;display:flex;flex-direction:column;align-items:center;position:sticky;top:78px}
+  .stop .dot{width:20px;height:20px;border-radius:50%;background:var(--card);border:3px solid var(--moss);box-shadow:0 0 0 6px var(--cream);transition:transform .5s,background .5s}
+  .stop.on .dot{background:var(--yellow);transform:scale(1.25)}
+  .stop .yr{margin-top:10px;font-size:12.5px;font-weight:700;color:var(--accent-deep);background:rgba(95,143,68,.12);padding:3px 9px;border-radius:980px;white-space:nowrap}
+  .stop .side{grid-column:1;padding-right:34px;text-align:right;position:sticky;top:112px}
+  .stop .side.r{grid-column:3;padding-right:0;padding-left:34px;text-align:left;position:sticky;top:112px}
+  .stop h3{font-size:clamp(22px,3.4vw,29px);font-weight:700;letter-spacing:-0.025em;line-height:1.25}
+  .stop .place{font-size:13.5px;font-weight:700;color:var(--moss);letter-spacing:.03em;margin-bottom:7px}
+  .stop p+p{margin-top:11px}
+  .stop p b{font-weight:800;color:var(--accent-deep)}
+  .stop p{margin-top:12px;font-size:16.5px;color:var(--forest-soft);line-height:1.75}
+  .stop .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}
+  .stop .side.r .tags{justify-content:flex-start}
+  .stop .tags span{font-size:12.5px;font-weight:600;color:var(--accent-deep);background:rgba(95,143,68,.10);padding:4px 11px;border-radius:8px}
+
+  .shots{grid-column:1;min-width:0;display:flex;flex-direction:column;gap:16px;align-items:flex-end;padding-right:34px}
+  .shots.r{grid-column:3;align-items:flex-start;padding-right:0;padding-left:34px}
+  .shot{position:relative;background:var(--card);padding:10px 10px 0;border-radius:8px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(40,54,33,.10);
+        opacity:0;transform:translateY(calc(46px + var(--py,0px))) rotate(var(--rot,-2deg)) scale(.96);
+        transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .55s cubic-bezier(.16,1,.3,1),box-shadow .4s;
+        will-change:transform;max-width:100%}
+  .shot.in{opacity:1;transform:translateY(var(--py,0px)) rotate(var(--rot,-2deg)) scale(1)}
+  .shot.in:hover{transform:translateY(calc(var(--py,0px) - 8px)) rotate(0deg) scale(1.025);box-shadow:0 26px 54px rgba(40,54,33,.18);z-index:3}
+  .shot img{border-radius:4px;width:100%;height:auto}
+  .shot .cap{font-size:12.5px;color:var(--forest-soft);padding:9px 4px 10px;text-align:center;font-family:"Gowun Batang",serif}
+  .shot .stamp{position:absolute}
+  .shot.wide{width:min(430px,100%)}
+  .shot.tall{width:min(280px,100%)}
+  .shot.sq{width:min(340px,100%)}
+
+  /* ===== 기술 ===== */
+  /* ── 가로 필름스트립 ── */
+  .stop > *{min-width:0}
+  .rsvg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:0;pointer-events:none}
+  #rBase{fill:none;stroke:rgba(111,149,84,.30);stroke-width:2;stroke-dasharray:7 9;stroke-linecap:round}
+  #rProg{fill:none;stroke:url(#rgrad);stroke-width:3.4;stroke-linecap:round}
+  .flyplane{position:absolute;left:0;top:0;z-index:4;font-size:23px;line-height:1;color:var(--accent-deep);
+         margin:-13px 0 0 -12px;pointer-events:none;filter:drop-shadow(0 3px 7px rgba(40,54,33,.28));
+         transition:opacity .4s;opacity:0}
+  .flyplane.on{opacity:1}
+  .hstick{position:sticky;top:104px}
+  .shots.h{position:static;display:block;padding:0;width:100%;min-width:0;max-width:100%}
+  .shots.h .hwin{overflow:hidden;width:100%;
+     -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);
+     mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%)}
+  .shots.h .htrack{display:flex;gap:14px;align-items:flex-start;padding:6px 4px 4px;will-change:transform}
+  .shots.h .shot{flex:none;width:auto;max-width:none;opacity:1;
+     transform:rotate(var(--rot,-1.4deg));
+     transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s}
+  .shots.h .shot:hover{transform:rotate(0deg) translateY(-6px) scale(1.02)}
+  .shots.h .shot img{height:288px;width:auto;max-width:none}
+  .shots.h .shot .cap{max-width:330px;margin:0 auto}
+  .hbar{margin-top:13px;height:3px;background:rgba(111,149,84,.18);border-radius:3px;overflow:hidden}
+  .hbar i{display:block;height:100%;width:12%;background:linear-gradient(90deg,var(--yellow),var(--moss));border-radius:3px;transition:width .12s linear}
+  .hhint{margin-top:7px;font-size:11.5px;color:#8fa085;letter-spacing:.02em}
 
   .skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
   .skill{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px 30px;transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s}
@@ -92,7 +175,8 @@
   .chip{padding:9px 18px;border-radius:980px;background:var(--card);border:1px solid var(--line);font-size:15px;font-weight:600;color:var(--forest);transition:background .25s,color .25s,border-color .25s,transform .25s}
   .chip:hover{background:var(--moss);color:#fff;border-color:var(--moss);transform:translateY(-2px)}
 
-  .timeline{position:relative;max-width:780px;margin:0 auto;padding-left:26px}
+  /* ===== 경력 ===== */
+  .timeline{position:relative;max-width:800px;margin:0 auto;padding-left:26px}
   .timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--moss),var(--line))}
   .tl{position:relative;padding:0 0 48px 32px}
   .tl:last-child{padding-bottom:0}
@@ -103,19 +187,28 @@
   .tl h3{font-size:21px;font-weight:700;margin:7px 0 3px;letter-spacing:-0.01em;color:var(--forest)}
   .tl .role{font-size:15px;color:var(--forest-soft);margin-bottom:11px}
   .tl p{font-size:16px;color:#3a4733;line-height:1.7}
+  .tl .sub{margin-top:12px;padding-left:14px;border-left:2px solid var(--line)}
+  .tl .sub div{font-size:15px;color:var(--forest-soft);margin-bottom:5px}
+  .tl .sub b{color:var(--forest);font-weight:700}
   .badge-now{display:inline-block;margin-left:9px;font-size:12px;font-weight:700;color:#fff;background:var(--moss);padding:3px 11px;border-radius:980px;vertical-align:middle}
   .mini-stack{margin-top:12px;display:flex;flex-wrap:wrap;gap:7px}
   .mini-stack span{font-size:12.5px;font-weight:600;color:var(--accent-deep);background:rgba(95,143,68,.10);padding:4px 11px;border-radius:8px}
 
+  /* ===== 프로젝트 ===== */
   .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-  .proj{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px 32px;display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s}
+  .proj{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s}
   .proj:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(40,54,33,.10)}
-  .proj .ptag{font-size:13px;font-weight:700;color:var(--accent-deep);letter-spacing:.04em;text-transform:uppercase}
-  .proj h3{font-size:23px;font-weight:700;margin:12px 0 10px;letter-spacing:-0.01em;color:var(--forest)}
-  .proj p{color:var(--forest-soft);font-size:16px;line-height:1.7;flex:1}
+  .proj .thumb{aspect-ratio:16/8;overflow:hidden;background:#e9ece0}
+  .proj .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+  .proj:hover .thumb img{transform:scale(1.06)}
+  .proj .body{padding:28px 30px 32px;display:flex;flex-direction:column;flex:1}
+  .proj .ptag{font-size:12.5px;font-weight:700;color:var(--accent-deep);letter-spacing:.05em;text-transform:uppercase}
+  .proj h3{font-size:22px;font-weight:700;margin:10px 0 10px;letter-spacing:-0.015em;color:var(--forest)}
+  .proj p{color:var(--forest-soft);font-size:15.5px;line-height:1.7;flex:1}
   .proj .stack{margin-top:18px;display:flex;flex-wrap:wrap;gap:7px}
-  .proj .stack span{font-size:13px;color:var(--accent-deep);background:rgba(95,143,68,.10);padding:5px 11px;border-radius:8px;font-weight:600}
+  .proj .stack span{font-size:12.5px;color:var(--accent-deep);background:rgba(95,143,68,.10);padding:5px 11px;border-radius:8px;font-weight:600}
 
+  /* ===== 학력/자격 ===== */
   .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
   .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px 32px}
   .panel h3{font-size:20px;font-weight:700;margin-bottom:22px;letter-spacing:-0.01em;color:var(--forest)}
@@ -125,9 +218,10 @@
   .row .t small{display:block;color:var(--forest-soft);font-weight:400;font-size:14px;margin-top:2px}
   .row .y{font-size:14px;color:var(--forest-soft);white-space:nowrap}
 
+  /* ===== 연락 ===== */
   .contact{text-align:center;background:linear-gradient(140deg,#7faa66,#4a7733);color:#fff;border-radius:34px;max-width:var(--maxw);margin:0 auto;padding:84px 30px;position:relative;overflow:hidden}
   .contact h2{font-size:clamp(34px,6vw,52px);font-weight:700;letter-spacing:-0.02em;line-height:1.1}
-  .contact p{margin:18px auto 0;max-width:520px;font-size:19px;color:rgba(255,255,255,.9);line-height:1.7}
+  .contact p{margin:18px auto 0;max-width:540px;font-size:19px;color:rgba(255,255,255,.9);line-height:1.7}
   .contact .cta{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
   .btn-white{background:#fff;color:var(--accent-deep)}
   .btn-white:hover{background:#f1f0e6;transform:translateY(-2px)}
@@ -135,6 +229,14 @@
   .btn-line:hover{background:rgba(255,255,255,.14)}
   footer{text-align:center;padding:52px 22px;color:var(--forest-soft);font-size:13px}
 
+  /* ===== 라이트박스 ===== */
+  .lb{position:fixed;inset:0;z-index:300;background:rgba(26,34,20,.92);display:flex;align-items:center;justify-content:center;padding:40px 22px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;cursor:zoom-out}
+  .lb.open{opacity:1;visibility:visible}
+  .lb img{max-width:min(1100px,94vw);max-height:86vh;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:scale(.94);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+  .lb.open img{transform:scale(1)}
+  .lb .lbcap{position:absolute;bottom:26px;left:0;right:0;text-align:center;color:rgba(255,255,255,.85);font-size:14.5px;font-family:"Gowun Batang",serif}
+
+  /* ===== 명언 ===== */
   .quote-stage{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#5a7d3f,#3c5a2a 55%,#2c3f1f);opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s;overflow:hidden;cursor:pointer}
   .quote-stage.open{opacity:1;visibility:visible}
   .qs-blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.4;mix-blend-mode:screen}
@@ -156,21 +258,7 @@
   .qs-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);transition:background .3s,width .3s}
   .qs-dots i.on{background:#fff;width:22px;border-radius:980px}
 
-  @media(max-width:720px){
-    .nav-links{gap:14px}
-    .nav-links .hide-sm{display:none}
-    .skill-grid,.proj-grid,.two{grid-template-columns:1fr}
-    .stats{grid-template-columns:1fr;gap:14px;max-width:320px}
-    section{padding:84px 20px}
-  }
-  /* game button */
-  .game-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:980px;font-size:14px;font-weight:600;color:var(--accent-deep);background:#fff;border:1px solid var(--moss);cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s,color .25s}
-  .game-btn:hover{transform:translateY(-2px);background:var(--moss);color:#fff;box-shadow:0 8px 22px rgba(74,119,51,.3)}
-  .game-btn:active{transform:translateY(0) scale(.97)}
-  .game-btn .leaf-ic{display:inline-block;animation:swing 3s ease-in-out infinite}
-  @keyframes swing{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
-
-  /* ---------- GAME OVERLAY ---------- */
+  /* ===== 게임 ===== */
   .game-stage{position:fixed;inset:0;z-index:210;display:none;background:linear-gradient(170deg,#dfe9c4,#bcd49a 60%,#9cb584);overflow:hidden}
   .game-stage.open{display:block}
   #gameCanvas{display:block;width:100%;height:100%;touch-action:none}
@@ -187,20 +275,41 @@
   .g-play:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(74,119,51,.42)}
   .g-play:active{transform:scale(.97)}
 
-  @media(prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1;transform:none}}
+  @media(max-width:860px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .route-line{left:22px}
+    .stop{grid-template-columns:44px 1fr;gap:0}
+    .stop .pin{grid-column:1;align-items:flex-start;top:74px}
+    .stop .side,.stop .side.r{grid-column:2;text-align:left;padding:0 0 0 14px;position:static}
+    .stop .tags,.stop .side.r .tags{justify-content:flex-start}
+    .shots,.shots.r{grid-column:2;align-items:flex-start;padding:22px 0 0 14px}
+    .hstick{top:76px}
+    .shots.h{padding:18px 0 0 14px}
+    .shots.h .shot img{height:200px}
+  }
+  @media(max-width:720px){
+    .nav-links{gap:12px}
+    .nav-links .hide-sm{display:none}
+    .skill-grid,.proj-grid,.two{grid-template-columns:1fr}
+    section{padding:84px 20px}
+    .ticket{flex-direction:row;gap:10px;padding:16px}
+    .ticket .pl{font-size:16px}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}.reveal,.shot{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-
   <div class="field"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
   <div class="glow" id="glow"></div>
+  <div class="progress" id="progress"></div>
 
   <nav class="nav">
     <a href="#top" class="brand">김하경<span class="mbti">INFP</span></a>
     <div class="nav-links">
       <a href="#about" class="hide-sm">소개</a>
+      <a href="#journey">여정</a>
       <a href="#skills" class="hide-sm">기술</a>
-      <a href="#career">경력</a>
+      <a href="#career" class="hide-sm">경력</a>
       <a href="#projects" class="hide-sm">프로젝트</a>
       <button class="quote-btn" id="openQuotes"><span class="spark">✦</span>오늘의 한 줄</button>
       <button class="game-btn" id="openGame"><span class="leaf-ic">🍃</span>나뭇잎 피하기</button>
@@ -208,92 +317,177 @@
   </nav>
 
   <header class="hero" id="top">
-    <div class="eyebrow">Backend · Data Developer</div>
+    <div class="eyebrow">Backend · Data Engineer</div>
     <h1>김하경</h1>
-    <p class="tagline">조용히, 그러나 끝까지.<br>제조 현장의 데이터를 흐르게 만드는 개발자입니다.</p>
+    <p class="tagline">설비 앞에서 6년 6개월, 데이터 뒤에서 4년차.<br>저는 그 사이를 잇습니다.</p>
     <div class="cta">
-      <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
+      <a href="#journey" class="btn btn-primary">여정 따라가기</a>
       <a href="https://github.com/kimhakyeng" class="btn btn-ghost" target="_blank" rel="noopener">GitHub 둘러보기 ›</a>
     </div>
     <div class="scroll-hint">Scroll<span>⌄</span></div>
   </header>
 
+  <!-- ===================== 소개 ===================== -->
   <section id="about">
     <div class="wrap">
-      <p class="about-lede reveal">10년 넘게 제조 현장에서 출발해,<br><em>데이터</em>와 <em>시스템</em>으로 더 깊이 들어온 개발자입니다.</p>
-      <p class="about-sub reveal">CNC 가공과 SMT 라인, 반도체 검사 장비를 거쳐 지금은 설비 데이터를 수집하고 흘려보내는 일을 합니다. 새로운 기술을 천천히, 그러나 끝까지 익히고, 맡은 일은 책임지고 마무리하는 자세를 가장 소중히 여깁니다.</p>
+      <p class="about-lede reveal">CNC 선반 앞에서 시작해,<br><em>설비 데이터</em>를 <em>카프카</em>로 흘려보내는 곳까지.</p>
+      <p class="about-sub reveal">공업고등학교를 졸업하고 CNC 선반 앞에서 사회생활을 시작했습니다. 컴퓨터를 전공한 적은 없습니다. 현장에서 6년 6개월을 보내는 동안 눈에 보이는 문제는 많았지만 설비 앞에서 할 수 있는 일은 거기까지였고, 그래서 서른을 앞두고 개발을 처음부터 배웠습니다. 지금은 공장 설비에서 나오는 데이터를 모아 서버로 흘려보내는 일을 합니다.</p>
       <div class="stats">
-        <div class="stat reveal"><div class="num">10<span style="font-size:.5em">년+</span></div><div class="lab">실무 경력</div></div>
-        <div class="stat reveal"><div class="num">5<span style="font-size:.5em">곳</span></div><div class="lab">근무 경험</div></div>
-        <div class="stat reveal"><div class="num">3<span style="font-size:.5em">개</span></div><div class="lab">보유 자격증</div></div>
+        <div class="stat reveal"><div class="num">10<span style="font-size:.55em">년 4개월</span></div><div class="lab">총 경력</div></div>
+        <div class="stat reveal"><div class="num">6<span style="font-size:.55em">년 6개월</span></div><div class="lab">제조 현장</div></div>
+        <div class="stat reveal"><div class="num">4<span style="font-size:.55em">년차</span></div><div class="lab">백엔드 · 데이터</div></div>
+        <div class="stat reveal"><div class="num">3<span style="font-size:.55em">개</span></div><div class="lab">보유 자격증</div></div>
       </div>
     </div>
   </section>
 
-  <section id="skills" class="alt">
+  <!-- ===================== 여정 ===================== -->
+  <section id="journey" class="alt">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="kicker">Skills</div>
-        <h2>다룰 수 있는 것들</h2>
-        <p>설비에서 데이터를 모으고, 흘려보내고, 안정적으로 운영하는 일을 합니다.</p>
+        <div class="kicker">The Journey</div>
+        <h2>여정</h2>
       </div>
-      <div class="skill-grid">
-        <div class="skill reveal"><h3><span class="ic"></span>데이터 파이프라인 · Kafka</h3><p>설비와 시스템에서 발생하는 데이터를 Kafka로 실시간으로 흘려보내는 메시지 큐 환경을 다룹니다. 끊김 없이 데이터를 모으고 전달하는 흐름을 직접 설계합니다.</p></div>
-        <div class="skill reveal"><h3><span class="ic"></span>인프라 · Linux & Docker</h3><p>Linux 서버 환경에서 Docker 기반으로 서비스를 컨테이너화하고 배포·운영합니다. 가볍고 재현 가능한 환경을 만드는 데 익숙합니다.</p></div>
-        <div class="skill reveal"><h3><span class="ic"></span>데이터베이스 · MSSQL</h3><p>프로시저·테이블 설계부터 조건별 데이터 추출까지. 수집한 데이터를 DB에 저장하고 활용하는 전체 흐름을 구축한 경험이 있습니다.</p></div>
-        <div class="skill reveal"><h3><span class="ic"></span>백엔드 · 응용 개발</h3><p>C#·ASP.NET MVC, Java, Visual Basic 기반의 웹·서버·응용 프로그램 개발. MES 같은 실제 운영 시스템을 만들고 돌아가게 하는 데 강점이 있습니다.</p></div>
+
+      <div class="ticket reveal">
+        <div class="from"><div class="yr">DEPARTURE</div><div class="pl">2013 · 청주</div></div>
+        <div class="plane">✈</div>
+        <div class="to"><div class="yr">NOW BOARDING</div><div class="pl">개발자를 꿈꾸며</div></div>
       </div>
-      <div class="chips">
-        <span class="chip reveal">Kafka</span><span class="chip reveal">Linux</span><span class="chip reveal">Docker</span><span class="chip reveal">MSSQL</span><span class="chip reveal">C#</span><span class="chip reveal">ASP.NET</span><span class="chip reveal">Java</span><span class="chip reveal">Visual Basic</span><span class="chip reveal">OPC-UA</span><span class="chip reveal">MQTT</span>
+
+      <div class="route" id="route">
+        <svg class="rsvg" id="rsvg" aria-hidden="true"><path id="rBase"/><path id="rProg"/></svg>
+        <div class="flyplane" id="plane">✈</div>
+
+        <!-- STOP 01 · 고등학교 졸업 -->
+        <div class="stop">
+          <div class="side">
+            <div class="place">STOP 01 · 청주공업고등학교</div>
+            <h3>졸업, 그리고 현장으로</h3>
+            <p>기능반에서 3년을 보냈습니다. 방학에도 매일 학교에 나와 CNC선반과 범용선반을 돌렸고, 충청북도 지방기능경기대회에 나갔습니다. 졸업하자마자 금형 가공으로 현장에 들어갔고, SMT 라인 유지보수와 반도체 검사장비 CS까지 6년 6개월을 설비 앞에서 보냈습니다.</p>
+            <p>될 때까지 붙잡고 있는 방식은 그때 몸에 익었습니다.</p>
+            <div class="tags"><span>기능반 3년</span><span>기능경기대회</span><span>제조 현장 6년 6개월</span></div>
+          </div>
+          <div class="pin"><div class="dot"></div><div class="yr">2013 — 2016</div></div>
+          <div class="shots r">
+            <figure class="shot sq" style="--rot:2.2deg"><img src="images/01-highschool.jpg" alt="고등학교 졸업" loading="lazy"><figcaption class="cap">기능반 3년의 끝</figcaption></figure>
+          </div>
+        </div>
+
+        <!-- STOP 02 · 충북대 교육과정 수료 -->
+        <div class="stop hs">
+          <div class="shots  h">
+            <div class="hstick">
+            <div class="hwin"><div class="htrack">
+            <figure class="shot wide" style="--rot:-2deg"><img src="images/02-cbnu-demo.jpg" alt="개발자 양성과정 수료" loading="lazy"><figcaption class="cap">양성과정 프로젝트 발표회 · 수료</figcaption></figure>
+            <figure class="shot tall" style="--rot:2.2deg"><img src="images/03-littleduck.jpg" alt="자동주행 스마트 캐리어 프로젝트" loading="lazy"><figcaption class="cap">주인을 따라오는 캐리어</figcaption></figure>
+            <figure class="shot tall" style="--rot:-1.4deg"><img src="images/04-health.jpg" alt="자세 교정 트레이닝 시스템 프로젝트" loading="lazy"><figcaption class="cap">자세를 잡아주는 트레이닝 시스템</figcaption></figure>
+            </div></div>
+            <div class="hbar"><i></i></div>
+            <div class="hhint">스크롤하면 사진이 옆으로 넘어갑니다 →</div>
+            </div>
+          </div>
+          <div class="pin"><div class="dot"></div><div class="yr">2022.02 — 07</div></div>
+          <div class="side r">
+            <div class="place">STOP 02 · 충북대학교 공동훈련센터</div>
+            <h3>비전공자에서, 개발자의 길로</h3>
+            <p>전공도, 배경도 없었습니다. 다만 현장에서 보이던 문제를 직접 고치려면 결국 만드는 쪽으로 가야 한다고 생각했고, 개발자 양성과정에 등록했습니다.</p>
+            <p>웹과 앱, 데이터베이스, 스프링 MVC를 처음부터 배웠습니다. 익숙한 것은 하나도 없었지만 방식은 선반을 익히던 때와 같았습니다. 팀 프로젝트로 실제 돌아가는 것을 만들어 발표까지 마치고 수료했습니다.</p>
+            <div class="tags"><span>OpenCV</span><span>라즈베리파이</span><span>아두이노</span><span>Android</span><span>Unity</span></div>
+          </div>
+        </div>
+
+        <!-- STOP 03 · 수료 프로젝트 -->
+        <div class="stop hs">
+          <div class="side">
+            <div class="place">STOP 03 · 수료 프로젝트</div>
+            <h3>처음으로, 끝까지 연결해본 것</h3>
+            <p>지금 보면 서툰 구성이지만, 팀원들과 처음부터 끝까지 직접 만들어 본 첫 시스템입니다. 센서를 배선하고 물리 환경을 짜서 온도와 활동량을 뽑아내고, 그 값을 서버로 올리고, 앱 화면에서 확인하는 데까지 전부 연결했습니다. 원격 급여와 조명 제어도 붙였습니다.</p>
+            <p>수집부터 서버, 앱까지 한 줄로 이어 본 경험이 여기서 처음이었습니다.</p>
+            <div class="tags"><span>센서 연동</span><span>객체 검출</span><span>서버 연동</span></div>
+          </div>
+          <div class="pin"><div class="dot"></div><div class="yr">2022</div></div>
+          <div class="shots r h">
+            <div class="hstick">
+            <div class="hwin"><div class="htrack">
+            <figure class="shot wide" style="--rot:1.8deg"><img src="images/05-fishrium-hw.jpg" alt="센서·서버 연동 구성" loading="lazy"><figcaption class="cap">센서 배선부터 직접</figcaption></figure>
+            <figure class="shot tall" style="--rot:-2.4deg"><img src="images/06-fishrium-app.jpg" alt="모니터링 화면" loading="lazy"><figcaption class="cap">수집한 데이터를 보는 화면</figcaption></figure>
+            </div></div>
+            <div class="hbar"><i></i></div>
+            <div class="hhint">스크롤하면 사진이 옆으로 넘어갑니다 →</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STOP 04 · 스마트팩토리 구축 -->
+        <div class="stop hs">
+          <div class="shots  h">
+            <div class="hstick">
+            <div class="hwin"><div class="htrack">
+            <figure class="shot wide" style="--rot:-1.8deg"><img src="images/09-site-warehouse.jpg" alt="스마트팩토리 구축 현장" loading="lazy"><figcaption class="cap">자재가 쌓이는 자리</figcaption></figure>
+            <figure class="shot tall" style="--rot:2.2deg"><img src="images/10-site-plant.jpg" alt="생산 설비 확인" loading="lazy"><figcaption class="cap">설비가 돌아가는 자리</figcaption></figure>
+            <figure class="shot wide" style="--rot:-1.4deg"><img src="images/07-mes-monitor.jpg" alt="MES 생산 모니터링 화면" loading="lazy"><figcaption class="cap">생산 모니터링 — 진행률·출하·자재</figcaption></figure>
+            <figure class="shot wide" style="--rot:1.6deg"><img src="images/08-mes-menu.jpg" alt="MES 계획 화면" loading="lazy"><figcaption class="cap">계획 수립 화면</figcaption></figure>
+            </div></div>
+            <div class="hbar"><i></i></div>
+            <div class="hhint">스크롤하면 사진이 옆으로 넘어갑니다 →</div>
+            </div>
+          </div>
+          <div class="pin"><div class="dot"></div><div class="yr">2022 — 2023</div></div>
+          <div class="side r">
+            <div class="place">STOP 04 · 스마트팩토리 구축</div>
+            <h3>현장을 먼저 돌고, MES를 만들다</h3>
+            <p>스마트공방·스마트팩토리 지원사업에 참여해 C#·MSSQL 기반 MES를 개발했습니다. 화면을 그리기 전에 현장부터 돌았습니다. 자재 창고와 생산 설비를 직접 보며 무엇이 어디서 어떻게 움직이는지, 어떤 데이터가 어느 지점에서 나오는지 확인했습니다.</p>
+            <p>그렇게 확인한 흐름을 계획·작업지시·생산실적·출하·결산으로 이어지는 시스템으로 옮겼습니다. 현장에서 보낸 6년 6개월이 여기서 처음으로 쓸모가 있었습니다. 어느 공정을 먼저 물어봐야 하는지, 현장이 실제로 어떤 화면을 쓰는지 알고 있었으니까요.</p>
+            <div class="tags"><span>C#</span><span>MSSQL</span><span>WinForm</span><span>현장 실사</span></div>
+          </div>
+        </div>
+
+        <!-- STOP 05 · 데이터 플랫폼 -->
+        <div class="stop">
+          <div class="side">
+            <div class="place">STOP 05 · 디엘정보기술</div>
+            <h3>설비 데이터를 카프카로</h3>
+            <p>산업 데이터 수집 파이프라인 엔진 Teresa-MQ의 백엔드를 맡고 있습니다. 공장 설비에서 MQTT·OPC UA·Modbus·PLC로 데이터를 끌어와 카프카 토픽에 싣고, 거기서 여러 종류의 DB로 흘려보내는 구간이 제 담당입니다.</p>
+            <p>요즘은 자율주행 물류로봇의 운행 데이터를 3D 화면 위에 그대로 띄우는 디지털 트윈 관제도 함께 하고 있습니다. 현장에서 보던 설비가 화면 안에서 움직이는 걸 보면, 처음 선반 앞에 섰을 때와는 다른 종류의 재미가 있습니다.</p>
+            <div class="tags"><span>카프카</span><span>Debezium CDC</span><span>스프링 부트</span><span>아파치 카멜</span><span>Docker</span></div>
+          </div>
+          <div class="pin"><div class="dot"></div><div class="yr">2024 — 현재</div></div>
+          <div class="shots r">
+            <figure class="shot wide" style="--rot:1.6deg"><img src="images/11-teresa.jpg" alt="저코드 파이프라인 편집 캔버스" loading="lazy"><figcaption class="cap">저코드 파이프라인 편집 캔버스</figcaption></figure>
+          </div>
+        </div>
+
+        <!-- STOP 06 · 끈기 -->
+        <div class="stop hs">
+          <div class="shots  h">
+            <div class="hstick">
+            <div class="hwin"><div class="htrack">
+            <figure class="shot wide" style="--rot:-2.2deg"><img src="images/12-boxing-match.jpg" alt="복싱 시합" loading="lazy"><figcaption class="cap">링 위에서</figcaption></figure>
+            <figure class="shot wide" style="--rot:1.8deg"><img src="images/13-boxing-team.jpg" alt="복싱 대회" loading="lazy"><figcaption class="cap">생활체육 복싱대회</figcaption></figure>
+            <figure class="shot tall" style="--rot:-1.6deg"><img src="images/14-running.jpg" alt="러닝" loading="lazy"><figcaption class="cap">지금은 달린다</figcaption></figure>
+            </div></div>
+            <div class="hbar"><i></i></div>
+            <div class="hhint">스크롤하면 사진이 옆으로 넘어갑니다 →</div>
+            </div>
+          </div>
+          <div class="pin"><div class="dot"></div><div class="yr">2021 — 현재</div></div>
+          <div class="side r">
+            <div class="place">STOP 06 · 링 위에서, 그리고 길 위에서</div>
+            <h3>포기하지 않는 끈기</h3>
+            <p>중학교와 고등학교를 다니는 내내 개근상을 놓친 적이 없습니다. 2015년에 일을 시작한 뒤로도 마찬가지였습니다. 빠지지 않고 그 자리에 있는 것, 제가 가장 오래 지켜온 습관입니다.</p>
+            <p>졸업하고 나서는 복싱을 했습니다. 2021년부터 2023년까지 대한복싱협회와 KBI한국권투인협회 소속으로 생활체육 대회에 나갔습니다. 이긴 날보다 진 날이 많았지만, 진 다음 주에도 체육관에 나갔고 다음 대회에 또 이름을 올렸습니다. 요즘은 달립니다.</p>
+            <p>돌아보면 잘해서가 아니라 그만두지 않아서 여기까지 왔습니다. 링 위에서든 코드 앞에서든 방식은 같습니다 — <b>될 때까지, 빠지지 않고.</b></p>
+            <div class="tags"><span>생활체육 복싱</span><span>러닝</span><span>개근</span></div>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
 
-  <section id="career">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="kicker">Career</div>
-        <h2>걸어온 길</h2>
-        <p>제조 현장에서 개발까지, 단계마다 한 걸음씩 더 깊이 들어왔습니다.</p>
-      </div>
-      <div class="timeline">
-        <div class="tl reveal">
-          <div class="when">2024.04 — 현재</div>
-          <h3>㈜디엘정보기술<span class="badge-now">재직중</span></h3>
-          <div class="role">개발 · 프로젝트 수행</div>
-          <p>설비 데이터를 수집하고 흘려보내는 플랫폼을 만들고 있습니다. Kafka로 데이터를 실시간으로 전달하고, Linux·Docker 환경에서 서비스를 운영합니다. 개발에 그치지 않고 프로젝트(사업)를 직접 맡아 전반을 끌고 가며 역량을 넓혀가고 있습니다.</p>
-          <div class="mini-stack"><span>Kafka</span><span>Linux</span><span>Docker</span><span>OPC-UA</span><span>MQTT</span></div>
-        </div>
-        <div class="tl reveal">
-          <div class="when">2022.08 — 2023.12</div>
-          <h3>㈜휴먼시스템</h3>
-          <div class="role">개발부서 · 백엔드/서버 개발</div>
-          <p>C#·MSSQL 기반 MES 프로그램을 개발했습니다. 스마트공방·스마트팩토리 국가 지원사업에 참여해 화면 개발과 DB 연동, 네트워크 환경 구성을 담당했고, ASP.NET MVC로 웹 페이지도 직접 구축했습니다.</p>
-          <div class="mini-stack"><span>C#</span><span>MSSQL</span><span>ASP.NET MVC</span></div>
-        </div>
-        <div class="tl reveal muted">
-          <div class="when">2018.12 — 2022.01</div>
-          <h3>㈜에이엠에스티</h3>
-          <div class="role">CS · 사원</div>
-          <p>CS 업무와 Probe Card 유지·보수를 담당하며 장비와 고객 대응 전반을 경험했습니다.</p>
-        </div>
-        <div class="tl reveal muted">
-          <div class="when">2016.04 — 2018.12</div>
-          <h3>㈜태인</h3>
-          <div class="role">SMT Maintenance · 사원</div>
-          <p>SMT 라인 유지·보수와 RAM 모듈 생산을 담당하며 제조 공정에 대한 이해를 쌓았습니다.</p>
-        </div>
-        <div class="tl reveal muted">
-          <div class="when">2015.08 — 2016.03</div>
-          <h3>㈜씨에스테크</h3>
-          <div class="role">CNC선반 가공부서 · 사원</div>
-          <p>CNC선반 금형 가공·생산을 담당했습니다. 이후 소프트웨어 개발로 직종을 전환하며 새로운 길을 시작했습니다.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects" class="alt">
+  <!-- ===================== 프로젝트 ===================== -->
+  <section id="projects">
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="kicker">Projects</div>
@@ -302,34 +496,47 @@
       </div>
       <div class="proj-grid">
         <div class="proj reveal">
-          <div class="ptag">데이터 수집 플랫폼</div>
-          <h3>teresa-mq — 설비 데이터 수집</h3>
-          <p>현장 설비의 PLC와 OPC-UA·MQTT 프로토콜로 연결해 설비 데이터를 수집하는 플랫폼입니다. 수집한 데이터를 메시지 큐로 실시간 전달하고, Linux·Docker 환경에서 안정적으로 운영되도록 구성했습니다.</p>
-          <div class="stack"><span>OPC-UA</span><span>MQTT</span><span>Kafka</span><span>Docker</span><span>Linux</span></div>
+          <div class="thumb"><img src="images/11-teresa.jpg" alt="Teresa-MQ" loading="lazy"></div>
+          <div class="body">
+            <div class="ptag">데이터 파이프라인 엔진</div>
+            <h3>Teresa-MQ</h3>
+            <p>현장 설비·시스템의 데이터를 저코드 파이프라인으로 연결해 카프카 토픽·다중 DB에 적재하는 고객사 납품형 상용 솔루션. 카프카 메시징 계층과 산업 프로토콜 커넥터를 개발하고, 수집부터 시계열 DB 적재까지 전 구간을 처음으로 관통시켜 검증했습니다.</p>
+            <div class="stack"><span>카프카</span><span>Debezium CDC</span><span>MQTT</span><span>OPC UA</span><span>Modbus</span><span>PLC</span></div>
+          </div>
         </div>
         <div class="proj reveal">
-          <div class="ptag">국가 지원사업</div>
-          <h3>스마트공방 · 스마트팩토리 MES</h3>
-          <p>충북 테크노파크 지원사업으로 진행한 MES 프로젝트. 백엔드를 전담해 필요한 화면을 개발하고 MS-SQL Server와 연동했습니다. 실제 제조 현장에 적용되는 시스템을 책임지고 구축했습니다.</p>
-          <div class="stack"><span>C#</span><span>MSSQL</span><span>Window Form</span></div>
+          <div class="thumb"><img src="images/07-mes-monitor.jpg" alt="스마트팩토리 MES" loading="lazy"></div>
+          <div class="body">
+            <div class="ptag">제조실행시스템</div>
+            <h3>스마트팩토리 MES</h3>
+            <p>식단 계획부터 작업지시·생산실적·출하·결산까지 제조 전 과정을 연결하는 MES. 계획 기준 소요량 산출과 작업지시 자동 생성 로직, 공정별 실적 집계와 기간 결산 기능, 화면 연동 REST API와 데이터 모델을 구성했습니다.</p>
+            <div class="stack"><span>C#</span><span>MSSQL</span><span>REST API</span></div>
+          </div>
         </div>
         <div class="proj reveal">
-          <div class="ptag">시스템 개발</div>
-          <h3>i 피시리움 — 스마트 양식 시스템</h3>
-          <p>어류 객체 검출·추적으로 활동량과 환경 데이터를 자동 수집하는 시스템. 원격 먹이 급여와 조명 제어, 모니터링 UI를 제공했고, 센서 배선·물리 환경 구성·서버 연동까지 맡았습니다.</p>
-          <div class="stack"><span>C#</span><span>센서 연동</span><span>서버</span></div>
+          <div class="thumb"><img src="images/05-fishrium-hw.jpg" alt="i-Fishrium" loading="lazy"></div>
+          <div class="body">
+            <div class="ptag">스마트 양식 시스템</div>
+            <h3>i-Fishrium</h3>
+            <p>어류 객체 검출·추적으로 활동량과 환경 데이터를 자동 수집하는 시스템. 원격 먹이 급여와 조명 제어, 모니터링 UI를 제공했고 센서 배선·물리 환경 구성·서버 연동까지 담당했습니다.</p>
+            <div class="stack"><span>센서 연동</span><span>객체 검출</span><span>서버</span></div>
+          </div>
         </div>
         <div class="proj reveal">
-          <div class="ptag">개인 프로젝트</div>
-          <h3>자기소개 프로그램</h3>
-          <p>자기소개를 할 때 늘 난감했던 경험에서 출발해, 디자인부터 기능까지 혼자 개발했습니다. 사진과 내용을 DB에 저장하고 로그인만으로 확인할 수 있도록 만들었습니다.</p>
-          <div class="stack"><span>C#</span><span>MS-SQL</span></div>
+          <div class="thumb"><img src="images/03-littleduck.jpg" alt="Little Duck" loading="lazy"></div>
+          <div class="body">
+            <div class="ptag">IoT 팀 프로젝트</div>
+            <h3>Little Duck · 내폰 안 헬스 선생님</h3>
+            <p>주인을 인식해 따라오는 자동주행 스마트 캐리어(OpenCV 객체 추적·Kalman Filter)와, 센서와 모션 캡처로 운동 자세를 잡아주는 개인 맞춤형 트레이닝 시스템. IoT 개발자 양성과정에서 팀으로 완성했습니다.</p>
+            <div class="stack"><span>OpenCV</span><span>라즈베리파이</span><span>아두이노</span><span>Unity</span><span>Android</span></div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="edu">
+  <!-- ===================== 학력/자격 ===================== -->
+  <section id="edu" class="alt">
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="kicker">Education &amp; Certificates</div>
@@ -338,34 +545,39 @@
       <div class="two">
         <div class="panel reveal">
           <h3>학력 · 교육</h3>
-          <div class="row"><div class="t">방송통신대학교 <small>컴퓨터과학 · 재학중</small></div><div class="y">2022.07 —</div></div>
-          <div class="row"><div class="t">충북대학교 공동훈련센터 <small>웹·앱·DB·스프링 MVC 등 교육 이수</small></div><div class="y">2022</div></div>
-          <div class="row"><div class="t">청주공업고등학교 <small>CNC선반 · 졸업</small></div><div class="y">2013 — 2016</div></div>
+          <div class="row"><div class="t">한국방송통신대학교 <small>컴퓨터과학과 · 2027.02 졸업 예정</small></div><div class="y">2022.09 —</div></div>
+          <div class="row"><div class="t">충북대학교 공동훈련센터 <small>IoT 기반 스마트솔루션 개발자 양성과정</small></div><div class="y">2022.02 — 07</div></div>
+          <div class="row"><div class="t">청주공업고등학교 <small>마이크로기계기술과 · CNC선반 전공</small></div><div class="y">2013.03 — 2016.02</div></div>
         </div>
         <div class="panel reveal">
-          <h3>자격 · 수상</h3>
-          <div class="row"><div class="t">정보처리기사 <small>한국산업인력공단</small></div><div class="y">2023.06</div></div>
-          <div class="row"><div class="t">리눅스마스터 2급 <small>한국정보통신인력개발센터</small></div><div class="y">2023.01</div></div>
+          <h3>자격 · 활동</h3>
+          <div class="row"><div class="t">정보처리기사 <small>한국산업인력공단</small></div><div class="y">2024.06</div></div>
+          <div class="row"><div class="t">리눅스마스터 2급 <small>한국정보통신진흥협회</small></div><div class="y">2023.01</div></div>
           <div class="row"><div class="t">컴퓨터응용선반기능사 <small>한국산업인력공단</small></div><div class="y">2015.04</div></div>
-          <div class="row"><div class="t">충북 지방 기능경기대회 <small>수상</small></div><div class="y">2015.04</div></div>
+          <div class="row"><div class="t">정보보안기사 <small style="color:#b06a00">준비 중</small></div><div class="y">—</div></div>
+          <div class="row"><div class="t">대한복싱협회 · KBI한국권투인협회 <small>생활체육 복싱 대회 참여</small></div><div class="y">2021.01 — 2023.06</div></div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ===================== 연락 ===================== -->
   <section id="contact">
     <div class="contact reveal">
       <h2>함께 만들고 싶습니다.</h2>
-      <p>새로운 기술과 도전을 기다립니다. 언제든 편하게 연락 주세요.</p>
+      <p>현장을 아는 사람과 시스템을 만드는 사람은 보통 다른 사람입니다.<br>저는 둘 다 해봤습니다.</p>
       <div class="cta">
         <a href="https://github.com/kimhakyeng" class="btn btn-white" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/kimhakyeng?tab=repositories" class="btn btn-line" target="_blank" rel="noopener">Repositories ›</a>
       </div>
     </div>
   </section>
-
   <footer>© 2026 김하경 · Developer Portfolio</footer>
 
+  <!-- 라이트박스 -->
+  <div class="lb" id="lb"><img id="lbImg" alt=""><div class="lbcap" id="lbCap"></div></div>
+
+  <!-- 명언 -->
   <div class="quote-stage" id="quoteStage">
     <div class="qs-blob qb1"></div>
     <div class="qs-blob qb2"></div>
@@ -379,7 +591,7 @@
     <div class="qs-hint">화면을 누르면 다음 한 줄 · ESC로 닫기</div>
   </div>
 
-  <!-- ================= GAME: 나뭇잎 피하기 ================= -->
+  <!-- 게임 -->
   <div class="game-stage" id="gameStage">
     <canvas id="gameCanvas"></canvas>
     <div class="g-hud"><span>점수 <span id="gScore">0</span></span><span class="best">최고 <span id="gBest">0</span></span></div>
@@ -399,10 +611,12 @@
   </div>
 
 <script>
+  /* ===== 커서 글로우 ===== */
   const glow=document.getElementById('glow');
   window.addEventListener('pointermove',e=>{glow.style.opacity=1;glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';});
   window.addEventListener('pointerleave',()=>glow.style.opacity=0);
 
+  /* ===== 떠다니는 나뭇잎 ===== */
   (function(){
     const colors=['#9cb584','#bcd49a','#d3dd5d','#7faa66'];
     const n=window.innerWidth<720?5:9;
@@ -425,11 +639,136 @@
     }
   })();
 
+  /* ===== 스크롤 등장 ===== */
   const io=new IntersectionObserver((entries)=>{
     entries.forEach((e,i)=>{if(e.isIntersecting){e.target.style.transitionDelay=(Math.min(i,6)*60)+'ms';e.target.classList.add('in');io.unobserve(e.target);}});
   },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
+  /* ===== 여정: 사진 등장 (한 장씩 시차) ===== */
+  const shotIO=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const group=[...e.target.parentElement.children];
+        e.target.style.transitionDelay=(group.indexOf(e.target)*130)+'ms';
+        e.target.classList.add('in');shotIO.unobserve(e.target);
+      }
+    });
+  },{threshold:0.15,rootMargin:'0px 0px -10% 0px'});
+  document.querySelectorAll('.shot').forEach(el=>{if(el.closest('.htrack')){el.classList.add('in');}else{shotIO.observe(el);}});
+
+  /* ===== 여정: 경로선 채우기 + 정차역 활성화 + 패럴랙스 ===== */
+  const route=document.getElementById('route');
+  const routeFill=document.getElementById('routeFill');
+  const stops=[...document.querySelectorAll('.stop')];
+  const shots=[...document.querySelectorAll('.shot')].filter(el=>!el.closest('.htrack'));
+  let ticking=false;
+  function onScroll(){
+    /* 상단 진행바 */
+    const h=document.documentElement;
+    const p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+    document.getElementById('progress').style.width=(p*100)+'%';
+
+    if(route){
+      const r=route.getBoundingClientRect();
+      const vh=window.innerHeight;
+      const prog=Math.min(1,Math.max(0,(vh*0.52-r.top)/Math.max(1,r.height-vh*0.25)));
+      flyTo(prog);
+      stops.forEach(s=>{
+        const b=s.getBoundingClientRect();
+        s.classList.toggle('on', b.top<vh*0.6 && b.bottom>vh*0.25);
+      });
+    }
+    /* 사진 패럴랙스 */
+    if(window.innerWidth>860){
+      const vh=window.innerHeight;
+      shots.forEach((el,i)=>{
+        const b=el.getBoundingClientRect();
+        if(b.bottom<-240||b.top>vh+240)return;
+        const c=(b.top+b.height/2-vh/2)/vh;
+        el.style.setProperty('--py',(c*-22*((i%2)?1:1.6)).toFixed(1)+'px');
+      });
+    }
+    moveH();
+    ticking=false;
+  }
+
+
+  /* ===== 비행기가 곡선 경로를 따라 내려온다 ===== */
+  const rsvg=document.getElementById('rsvg'), rBase=document.getElementById('rBase'),
+        rProg=document.getElementById('rProg'), plane=document.getElementById('plane');
+  let pathLen=0;
+  function buildRoute(){
+    if(!route||!rsvg)return;
+    const W=route.clientWidth, H=route.offsetHeight;
+    if(!W||!H)return;
+    rsvg.setAttribute('viewBox','0 0 '+W+' '+H);
+    if(!rsvg.querySelector('defs')){
+      rsvg.insertAdjacentHTML('afterbegin',
+        '<defs><linearGradient id="rgrad" x1="0" y1="0" x2="0" y2="1">'+
+        '<stop offset="0%" stop-color="#d3dd5d"/><stop offset="55%" stop-color="#7faa66"/>'+
+        '<stop offset="100%" stop-color="#4a7733"/></linearGradient></defs>');
+    }
+    const narrow=window.innerWidth<=860;
+    const cx=narrow?22:W/2;
+    const amp=narrow?Math.min(24,W*0.06):Math.min(105,W*0.115);
+    let d='M '+cx+' 0', prevY=0;
+    stops.forEach((st,i)=>{
+      const ay=st.offsetTop+18;                 /* 정차역 핀 위치 */
+      const dir=(i%2===0)?-1:1;
+      const a=prevY+(ay-prevY)*0.32, b=prevY+(ay-prevY)*0.72;
+      d+=' C '+(cx+dir*amp)+' '+a+', '+(cx+dir*amp)+' '+b+', '+cx+' '+ay;
+      prevY=ay;
+    });
+    d+=' L '+cx+' '+H;
+    rBase.setAttribute('d',d); rProg.setAttribute('d',d);
+    pathLen=rBase.getTotalLength();
+    rProg.style.strokeDasharray=pathLen; rProg.style.strokeDashoffset=pathLen;
+  }
+  function flyTo(t){
+    if(!pathLen||!plane)return;
+    const L=pathLen*t;
+    rProg.style.strokeDashoffset=pathLen-L;
+    const a=rBase.getPointAtLength(L);
+    const b=rBase.getPointAtLength(Math.min(pathLen,L+6));
+    const ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+    plane.style.transform='translate('+a.x.toFixed(1)+'px,'+a.y.toFixed(1)+'px) rotate('+ang.toFixed(1)+'deg)';
+    plane.classList.toggle('on', t>0.001 && t<0.999);
+  }
+  window.addEventListener('load',()=>{buildRoute();onScroll();});
+  window.addEventListener('resize',()=>{buildRoute();onScroll();});
+
+  /* ===== 가로 필름스트립: 세로 스크롤 → 가로 이동 ===== */
+  const hstops=[...document.querySelectorAll('.stop.hs')].map(st=>({
+    st, win:st.querySelector('.hwin'), track:st.querySelector('.htrack'), bar:st.querySelector('.hbar i'), over:0
+  }));
+  function measureH(){
+    hstops.forEach(o=>{
+      o.over=Math.max(0,o.track.scrollWidth-o.win.clientWidth);
+      const box=o.st.querySelector('.shots.h'), stick=o.st.querySelector('.hstick');
+      if(box&&stick){box.style.minHeight=(stick.offsetHeight+o.over*0.95)+'px';}
+    });
+  }
+  function moveH(){
+    const vh=window.innerHeight;
+    hstops.forEach(o=>{
+      if(!o.over){o.track.style.transform='translateX(0)';return;}
+      const r=o.st.getBoundingClientRect();
+      const span=Math.max(1,o.st.offsetHeight-vh*0.55);
+      const prog=Math.min(1,Math.max(0,(vh*0.34-r.top)/span));
+      o.track.style.transform='translateX('+(-prog*o.over).toFixed(1)+'px)';
+      if(o.bar)o.bar.style.width=(12+prog*88)+'%';
+    });
+  }
+  window.addEventListener('load',()=>{measureH();moveH();buildRoute();});
+  window.addEventListener('resize',()=>{measureH();moveH();buildRoute();});
+  document.querySelectorAll('.shot img').forEach(im=>im.addEventListener('load',()=>{measureH();moveH();buildRoute();}));
+
+  window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
+  window.addEventListener('resize',onScroll);
+  onScroll();
+
+  /* ===== 히어로 살짝 따라오기 ===== */
   const hero=document.querySelector('.hero');
   hero.addEventListener('pointermove',e=>{
     const cx=(e.clientX/window.innerWidth-.5);const cy=(e.clientY/window.innerHeight-.5);
@@ -437,6 +776,20 @@
     hero.querySelector('.tagline').style.transform='translate('+cx*8+'px,'+cy*6+'px)';
   });
 
+  /* ===== 라이트박스 ===== */
+  const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+  document.querySelectorAll('.shot').forEach(fig=>{
+    fig.style.cursor='zoom-in';
+    fig.addEventListener('click',()=>{
+      const img=fig.querySelector('img');const cap=fig.querySelector('.cap');
+      lbImg.src=img.src;lbImg.alt=img.alt;lbCap.textContent=cap?cap.textContent:'';
+      lb.classList.add('open');document.body.style.overflow='hidden';
+    });
+  });
+  lb.addEventListener('click',()=>{lb.classList.remove('open');document.body.style.overflow='';});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open')){lb.classList.remove('open');document.body.style.overflow='';}});
+
+  /* ===== 오늘의 한 줄 ===== */
   const quotes=[
     {t:"우리를 죽이지 못하는 것은\n우리를 더 강하게 만든다.",a:"프리드리히 니체"},
     {t:"천 리 길도\n한 걸음에서 시작된다.",a:"노자"},
@@ -459,23 +812,19 @@
     {t:"큰 산을 오르고 나면\n넘어야 할 산이 더 많다는 걸 알게 된다.",a:"넬슨 만델라"},
     {t:"어려움은 마음을 단단하게,\n노동은 몸을 단단하게 한다.",a:"세네카"}
   ];
-
   const stage=document.getElementById('quoteStage');
   const qText=document.getElementById('qText');
   const qAuthor=document.getElementById('qAuthor');
   const dotsWrap=document.getElementById('qDots');
   const ambient=document.getElementById('ambient');
-  let qi=0,timer=null,open=false;
-
+  let qi=0,timer=null,openQ=false;
   quotes.forEach(()=>{dotsWrap.appendChild(document.createElement('i'));});
   const dots=[...dotsWrap.children];
-
-  ['꿈','noon','성장','오늘','한 걸음','용기','믿음','별'].forEach((w,i)=>{
+  ['꿈','성장','오늘','한 걸음','용기','믿음','별','기록'].forEach((w,i)=>{
     const el=document.createElement('div');el.className='amb-word';el.textContent=w;
     el.style.top=(6+i*12)+'%';el.style.animationDuration=(18+Math.random()*16)+'s';
     el.style.animationDelay=(-Math.random()*20)+'s';ambient.appendChild(el);
   });
-
   function renderQuote(i){
     qText.classList.remove('show');qAuthor.classList.remove('show');
     qText.classList.add('out');qAuthor.classList.add('out');
@@ -490,22 +839,20 @@
   }
   function next(){qi=(qi+1)%quotes.length;renderQuote(qi);}
   function startTimer(){clearInterval(timer);timer=setInterval(next,5200);}
-
   function openStage(){
-    open=true;qi=0;stage.classList.add('open');document.body.style.overflow='hidden';
+    openQ=true;qi=0;stage.classList.add('open');document.body.style.overflow='hidden';
     qText.innerHTML=quotes[0].t.replace(/\n/g,'<br>');qAuthor.textContent='— '+quotes[0].a;
     requestAnimationFrame(()=>{void qText.offsetWidth;qText.classList.add('show');
       setTimeout(()=>qAuthor.classList.add('show'),180);dots.forEach((d,k)=>d.classList.toggle('on',k===0));});
     startTimer();
   }
-  function closeStage(){open=false;stage.classList.remove('open');document.body.style.overflow='';clearInterval(timer);qText.classList.remove('show');qAuthor.classList.remove('show');}
-
+  function closeStage(){openQ=false;stage.classList.remove('open');document.body.style.overflow='';clearInterval(timer);qText.classList.remove('show');qAuthor.classList.remove('show');}
   document.getElementById('openQuotes').addEventListener('click',openStage);
   document.getElementById('closeQuotes').addEventListener('click',e=>{e.stopPropagation();closeStage();});
   stage.addEventListener('click',e=>{if(e.target===document.getElementById('closeQuotes'))return;next();startTimer();});
-  document.addEventListener('keydown',e=>{if(!open)return;if(e.key==='Escape')closeStage();if(e.key==='ArrowRight'||e.key===' '){next();startTimer();}});
+  document.addEventListener('keydown',e=>{if(!openQ)return;if(e.key==='Escape')closeStage();if(e.key==='ArrowRight'||e.key===' '){next();startTimer();}});
 
-  /* ================= GAME: 나뭇잎 피하기 ================= */
+  /* ===== 게임: 나뭇잎 피하기 ===== */
   (function(){
     const stageEl=document.getElementById('gameStage');
     const canvas=document.getElementById('gameCanvas');
@@ -516,113 +863,63 @@
     const msgEl=document.getElementById('gMsg');
     const startScreen=document.getElementById('gStart');
     const overScreen=document.getElementById('gOver');
-
     let W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2);
-    function resize(){
-      W=canvas.clientWidth;H=canvas.clientHeight;
-      canvas.width=W*dpr;canvas.height=H*dpr;
-      ctx.setTransform(dpr,0,0,dpr,0,0);
-    }
-
+    function resize(){W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
     const leafColors=['#6f9554','#9cb584','#bcd49a','#d3dd5d','#caa86a'];
     let player,leaves,score,frame,spawnEvery,fallBase,running,raf;
     let best=0;
     try{best=parseInt(localStorage.getItem('leafBest')||'0',10)||0;}catch(e){best=0;}
     bestEl.textContent=best;
-
     function reset(){
       resize();
       player={x:W/2,y:H-70,r:22,tx:W/2};
       leaves=[];score=0;frame=0;spawnEvery=42;fallBase=2.6;running=true;
       scoreEl.textContent='0';
     }
-
     function spawnLeaf(){
       const r=12+Math.random()*16;
-      leaves.push({
-        x:r+Math.random()*(W-2*r),y:-r,r:r,
-        vy:fallBase+Math.random()*1.8,
-        vx:(Math.random()-.5)*1.4,
-        rot:Math.random()*Math.PI*2,
-        vr:(Math.random()-.5)*.12,
-        sway:Math.random()*Math.PI*2,
-        color:leafColors[(Math.random()*leafColors.length)|0]
-      });
+      leaves.push({x:r+Math.random()*(W-2*r),y:-r,r:r,vy:fallBase+Math.random()*1.8,vx:(Math.random()-.5)*1.4,
+        rot:Math.random()*Math.PI*2,vr:(Math.random()-.5)*.12,sway:Math.random()*Math.PI*2,
+        color:leafColors[(Math.random()*leafColors.length)|0]});
     }
-
     function drawLeaf(l){
       ctx.save();ctx.translate(l.x,l.y);ctx.rotate(l.rot);
-      ctx.fillStyle=l.color;
-      ctx.beginPath();
-      ctx.moveTo(0,-l.r);
-      ctx.quadraticCurveTo(l.r,-l.r*0.2,0,l.r);
-      ctx.quadraticCurveTo(-l.r,-l.r*0.2,0,-l.r);
-      ctx.fill();
+      ctx.fillStyle=l.color;ctx.beginPath();ctx.moveTo(0,-l.r);
+      ctx.quadraticCurveTo(l.r,-l.r*0.2,0,l.r);ctx.quadraticCurveTo(-l.r,-l.r*0.2,0,-l.r);ctx.fill();
       ctx.strokeStyle='rgba(40,54,33,.25)';ctx.lineWidth=1;
-      ctx.beginPath();ctx.moveTo(0,-l.r*.8);ctx.lineTo(0,l.r*.8);ctx.stroke();
-      ctx.restore();
+      ctx.beginPath();ctx.moveTo(0,-l.r*.8);ctx.lineTo(0,l.r*.8);ctx.stroke();ctx.restore();
     }
-
     function drawPlayer(p){
-      // pot
-      ctx.fillStyle='#b07a4a';
-      ctx.beginPath();ctx.roundRect(p.x-16,p.y-2,32,22,5);ctx.fill();
-      ctx.fillStyle='#9c6a3e';
-      ctx.beginPath();ctx.roundRect(p.x-18,p.y-6,36,8,4);ctx.fill();
-      // sprout stem
+      ctx.fillStyle='#b07a4a';ctx.beginPath();ctx.roundRect(p.x-16,p.y-2,32,22,5);ctx.fill();
+      ctx.fillStyle='#9c6a3e';ctx.beginPath();ctx.roundRect(p.x-18,p.y-6,36,8,4);ctx.fill();
       ctx.strokeStyle='#5f8f44';ctx.lineWidth=4;ctx.lineCap='round';
       ctx.beginPath();ctx.moveTo(p.x,p.y-4);ctx.lineTo(p.x,p.y-22);ctx.stroke();
-      // leaves
-      ctx.fillStyle='#7faa66';
-      ctx.beginPath();ctx.ellipse(p.x-7,p.y-22,8,5,-0.6,0,Math.PI*2);ctx.fill();
-      ctx.fillStyle='#9cb584';
-      ctx.beginPath();ctx.ellipse(p.x+7,p.y-26,8,5,0.6,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#7faa66';ctx.beginPath();ctx.ellipse(p.x-7,p.y-22,8,5,-0.6,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#9cb584';ctx.beginPath();ctx.ellipse(p.x+7,p.y-26,8,5,0.6,0,Math.PI*2);ctx.fill();
     }
-
     function loop(){
       if(!running)return;
-      frame++;
-      ctx.clearRect(0,0,W,H);
-
-      // difficulty ramp
+      frame++;ctx.clearRect(0,0,W,H);
       if(frame%600===0){if(spawnEvery>16)spawnEvery-=4;fallBase+=0.35;}
       if(frame%spawnEvery===0)spawnLeaf();
-
-      // player follow
       player.x+=(player.tx-player.x)*0.18;
-      player.x=Math.max(20,Math.min(W-20,player.x));
-      player.y=H-70;
+      player.x=Math.max(20,Math.min(W-20,player.x));player.y=H-70;
       drawPlayer(player);
-
-      // leaves
       for(let i=leaves.length-1;i>=0;i--){
-        const l=leaves[i];
-        l.sway+=0.05;
+        const l=leaves[i];l.sway+=0.05;
         l.y+=l.vy;l.x+=l.vx+Math.sin(l.sway)*0.6;l.rot+=l.vr;
         drawLeaf(l);
-        // collision (circle vs player core)
         const dx=l.x-player.x, dy=l.y-(player.y-6);
         if(Math.hypot(dx,dy)<l.r*0.7+16){gameOver();return;}
         if(l.y-l.r>H)leaves.splice(i,1);
       }
-
-      score++;
-      scoreEl.textContent=Math.floor(score/6);
+      score++;scoreEl.textContent=Math.floor(score/6);
       raf=requestAnimationFrame(loop);
     }
-
-    function start(){
-      startScreen.classList.add('hide');
-      overScreen.classList.add('hide');
-      reset();
-      cancelAnimationFrame(raf);
-      raf=requestAnimationFrame(loop);
-    }
-
+    function start(){startScreen.classList.add('hide');overScreen.classList.add('hide');reset();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
     function gameOver(){
       running=false;cancelAnimationFrame(raf);
-      const final=Math.floor(score/6);
-      finalEl.textContent=final;
+      const final=Math.floor(score/6);finalEl.textContent=final;
       if(final>best){best=final;try{localStorage.setItem('leafBest',best);}catch(e){}
         bestEl.textContent=best;msgEl.textContent='🎉 최고 기록 경신! 멋져요.';}
       else{bestEl.textContent=best;
@@ -630,8 +927,6 @@
         msgEl.textContent=lines[(Math.random()*lines.length)|0];}
       overScreen.classList.remove('hide');
     }
-
-    // controls
     canvas.addEventListener('pointermove',e=>{const rect=canvas.getBoundingClientRect();player&&(player.tx=e.clientX-rect.left);});
     canvas.addEventListener('touchmove',e=>{e.preventDefault();const rect=canvas.getBoundingClientRect();if(player&&e.touches[0])player.tx=e.touches[0].clientX-rect.left;},{passive:false});
     document.addEventListener('keydown',e=>{
@@ -639,16 +934,12 @@
       if(e.key==='ArrowLeft')player.tx=Math.max(20,player.tx-40);
       if(e.key==='ArrowRight')player.tx=Math.min(W-20,player.tx+40);
     });
-
     function openGame(){
       stageEl.classList.add('open');document.body.style.overflow='hidden';
-      startScreen.classList.remove('hide');overScreen.classList.add('hide');
-      resize();
-      // draw idle player so screen isn't empty behind start panel
+      startScreen.classList.remove('hide');overScreen.classList.add('hide');resize();
       player={x:W/2,y:H-70,r:22,tx:W/2};ctx.clearRect(0,0,W,H);drawPlayer(player);
     }
     function closeGame(){stageEl.classList.remove('open');document.body.style.overflow='';running=false;cancelAnimationFrame(raf);}
-
     document.getElementById('openGame').addEventListener('click',openGame);
     document.getElementById('closeGame').addEventListener('click',closeGame);
     document.getElementById('gPlayBtn').addEventListener('click',start);
